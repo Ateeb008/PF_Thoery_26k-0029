@@ -1,0 +1,51 @@
+#include<stdio.h>
+#include<stdlib.h>
+
+int main(void){
+    int n;
+    printf("ENter an odd value of N(>=3):");
+    if(scanf("%d", &n) != 1 || n<3||n%2==0){
+        printf("Invalid input: N must be an add integer >=3.\n");
+        return 1;
+    }
+
+    int width = 4*n -3;
+    int height= 3*n-2;
+    int center= 2*n-2;
+
+    char *canvas = malloc((size_t)width * height);
+    if(canvas ==NULL){printf("Out of memory.\n");
+    return 1;}
+    for(int i=0; i<width * height; i++)canvas[i]= ' ';
+    #define PUT(r,c) (canvas[(r) * width +(c)] = '*')
+
+    for(int r=0; r<n; r++){
+        PUT(r, center-r);
+        PUT(r, center+r);
+    }
+
+    for(int c=0; c<n; c++){
+        PUT(n-1, c);
+        PUT(n-1, width-1-c);
+    }
+
+    for(int r=n; r<= height-2; r++){
+        int c=r-(n-1);
+        PUT(r, c);
+        PUT(r,width-1-c);
+    }
+
+    for(int j=0; j<n; j++){
+        PUT(height -1-j, j);
+        PUT(height-1-j, width-1-j);
+    }
+
+    for(int r=0; r<height; r++){
+        int last = width -1;
+        while(last >=0 && canvas[r * width + last]== ' ') last--;
+        for(int c=0; c<=last; c++)putchar(canvas[r *width + c]);
+        putchar('\n');
+    }
+    free(canvas);
+    return 0;
+}
